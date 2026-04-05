@@ -1,0 +1,38 @@
+{
+  "name": "director-dash",
+  "version": "1.0.0",
+  "description": "院长管理驾驶舱 — 集成 HIS 业务量、质控系统评分、患者满意度三个数据源",
+  "type": "module",
+  "main": "dist/api/index.js",
+  "scripts": {
+    "api:dev": "tsx watch src/api/index.ts",
+    "api:start": "tsx src/api/index.ts",
+    "web:dev": "serve web -l 8080",
+    "web:build": "tsc -p web/tsconfig.json",
+    "cli:import": "tsx cli/import.ts",
+    "build": "npm run web:build"
+  },
+  "keywords": [
+    "hospital",
+    "dashboard",
+    "management",
+    "his",
+    "quality-control"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@types/cors": "^2.8.19",
+    "commander": "^14.0.3",
+    "cors": "^2.8.6",
+    "csv-parser": "^3.0.0",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.10.0",
+    "serve": "^14.2.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.3.0"
+  }
+}

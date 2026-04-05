@@ -1,0 +1,50 @@
+# DirectorDash docker-compose.yml
+# 一键启动 API 服务和前端静态服务
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: director-dash-api
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - WEB_ROOT=/app/web/dist
+      - DATA_PATH=/app/data
+      - LOG_LEVEL=info
+      - API_TIMEOUT=30000
+    volumes:
+      # 挂载本地数据目录，便于更新示例数据
+      - ./data:/app/data:ro
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+    networks:
+      - director-dash-network
+
+  web:
+    image: node:20-alpine
+    container_name: director-dash-web
+    command: sh -c "npm install -g serve && serve /app/web/dist -l 8080"
+    ports:
+      - "8080:8080"
+    volumes:
+      # 挂载构建产物目录
+      - ./web/dist:/app/web/dist:ro
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - director-dash-network
+
+networks:
+  director-dash-network:
+    driver: bridge
